@@ -4,14 +4,25 @@ version = "0.1.0"
 description = "ANPR vision worker: detection, tracking, plate OCR, event publishing"
 requires-python = ">=3.11"
 dependencies = [
-    "opencv-python-headless>=4.10,<5.0",
+    "opencv-python-headless==4.14.0.94",
     "numpy>=1.26,<3.0",
     "pydantic>=2.9,<3.0",
     "pyyaml>=6.0,<7.0",
 ]
-# Milestone 1 adds: ultralytics, onnxruntime, fast-plate-ocr, supervision, redis.
 
 [project.optional-dependencies]
+# Model runtime. Kept optional so tests and CI run without multi-GB downloads.
+ml = [
+    "ultralytics>=8.4,<9.0",
+    "lap>=0.5.12",
+    "onnxruntime>=1.20,<2.0",
+    "open-image-models>=0.6,<0.7",
+    "fast-plate-ocr>=1.1,<2.0",
+    "certifi",  # CA certificates for model downloads
+    # Ultralytics needs the GUI OpenCV build and the plate libraries the headless one.
+    # Both install the same `cv2` module, so they are pinned to the same version.
+    "opencv-python==4.14.0.94",
+]
 dev = [
     "pytest>=8.3,<9.0",
     "ruff>=0.8,<1.0",
