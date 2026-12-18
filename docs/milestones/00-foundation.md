@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Branch** | `milestone/0-foundation` |
-| **Status** | In review |
+| **Status** | Merged |
 | **Goal** | A working, tested base for the rest of the system, before any ML code exists |
 | **Result** | 5 services running and healthy, 3 fake cameras at 25 fps, 22 unit tests + 1 integration test passing, CI configured |
 

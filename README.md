@@ -5,7 +5,7 @@ plates (per emirate), built like a city-scale deployment: an edge vision worker,
 an event queue, a backend API, time-series storage, S3 image storage, alerts and a
 live dashboard.
 
-> Status: **Milestone 0 — foundation** (infrastructure, fake cameras, health checks, CI).
+> Status: **Milestone 1 — baseline pipeline**: vehicle tracking and plate reading with pretrained models.
 
 ## Architecture
 
@@ -26,7 +26,7 @@ live dashboard.
 
 | Component | Technology |
 |---|---|
-| Detection / tracking | YOLO11, ByteTrack |
+| Detection / tracking | YOLO11, ByteTrack (AGPL-3.0) |
 | Plate OCR | fast-plate-ocr (CCT), fine-tuned on Indian + UAE plates |
 | Inference | ONNX Runtime — CoreML on Mac, TensorRT on NVIDIA |
 | Video | MediaMTX (RTSP, HLS, WebRTC) |
@@ -39,7 +39,7 @@ live dashboard.
 
 ## Quick start
 
-Requirements: Docker Desktop, Python 3.11+, make.
+Requirements: Docker Desktop, Python 3.11+ (with the `lzma` module), make.
 
 ```bash
 make install   # virtualenvs for api/ and vision/
@@ -70,6 +70,17 @@ Preview a camera in the browser: <http://localhost:8888/cam1>.
 | S3 (SeaweedFS) | 8333 | bucket `anpr-images`, objects expire after `IMAGE_RETENTION_DAYS` |
 | MediaMTX | 8554 / 8888 / 8889 | RTSP / HLS / WebRTC |
 
+## Read plates
+
+```bash
+make run cam=cam1 src=data/videos/cam1.mp4 args="--video"   # a video file
+make run cam=cam1                                           # the live camera stream
+make evaluate truth=data/eval/cam1.csv                      # score against labelled plates
+```
+
+Results (CSV, plate images, annotated video) go to `data/output/`. See the
+[Milestone 1 doc](docs/milestones/01-baseline-pipeline.md) for accuracy and speed.
+
 ## Development
 
 ```bash
@@ -86,8 +97,8 @@ make clean              # stop and DELETE all data volumes
 
 ```
 api/            FastAPI backend (health checks now; events, search, auth later)
-vision/         vision worker (camera registry + checks now; ML pipeline from milestone 1)
-config/         cameras.yaml — camera URLs, plate region hint, monitoring zone
+vision/         vision worker: tracking, plate reading, voting
+config/         cameras.yaml (URLs, zones) and pipeline.yaml (tuning)
 infra/          MediaMTX, Postgres init, SeaweedFS start script
 data/videos/    local test footage (git-ignored)
 scripts/        helper scripts
@@ -113,7 +124,7 @@ docs/           milestone documents and development workflow
 | # | Milestone |
 |---|---|
 | 0 | ✅ Foundation — stack, fake cameras, health checks, CI |
-| 1 | Baseline pipeline — detection, tracking, zone, pretrained plate OCR |
+| 1 | ✅ Baseline pipeline — detection, tracking, zone, pretrained plate OCR |
 | 2 | Data + training — Indian + UAE plate detector, region classifier, OCR fine-tune |
 | 3 | Accuracy layer — region rules, OCR error correction, voting, evaluation set |
 | 4 | Backend — event ingestion, storage, search, WebSocket, auth, audit log |

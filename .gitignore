@@ -12,6 +12,8 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 
+.ultralytics/
+
 # Data and models (large / private - never commit footage or plate images)
 data/**
 !data/videos/
@@ -34,3 +36,6 @@ dist/
 .DS_Store
 .idea/
 .vscode/
+
+# Python build output
+build/

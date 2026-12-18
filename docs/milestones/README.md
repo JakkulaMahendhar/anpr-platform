@@ -6,8 +6,8 @@ verified. See [../workflow.md](../workflow.md) for the process.
 
 | # | Milestone | Branch | Status | Doc |
 |---|---|---|---|---|
-| 0 | Foundation: stack, fake cameras, health checks, CI | `milestone/0-foundation` | In review | [00-foundation.md](00-foundation.md) |
-| 1 | Baseline pipeline: detection, tracking, zone, pretrained OCR | `milestone/1-baseline-pipeline` | Planned | |
+| 0 | Foundation: stack, fake cameras, health checks, CI | `milestone/0-foundation` | Merged | [00-foundation.md](00-foundation.md) |
+| 1 | Baseline pipeline: detection, tracking, zone, pretrained OCR | `milestone/1-baseline-pipeline` | In review | [01-baseline-pipeline.md](01-baseline-pipeline.md) |
 | 2 | Data + training: plate detector, region classifier, OCR fine-tune | `milestone/2-training` | Planned | |
 | 3 | Accuracy layer: region rules, OCR correction, voting, evaluation | `milestone/3-accuracy` | Planned | |
 | 4 | Backend: event ingestion, storage, search, auth, audit log | `milestone/4-backend` | Planned | |

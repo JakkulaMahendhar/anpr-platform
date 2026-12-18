@@ -1,0 +1,15 @@
+# Vision pipeline tuning. All keys are optional; see vision/anpr/settings.py.
+vehicle_model: yolo11s.pt      # yolo11n.pt is faster, yolo11s.pt more accurate
+vehicle_conf: 0.25
+device: auto                   # auto | cpu | mps | cuda
+
+plate_model: yolo-v9-t-640-license-plate-end2end
+plate_conf: 0.4
+ocr_model: cct-xs-v2-global-model
+
+min_plate_width: 50            # pixels
+min_ocr_conf: 0.5
+min_reads: 3                   # frames needed before a plate is reported
+lost_after_s: 1.5
+emit_after_s: 10
+dedupe_window_s: 30
